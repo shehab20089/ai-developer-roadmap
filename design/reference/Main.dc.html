@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI developer learning roadmap</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C0E13}
+a{color:#ECEEF3}a:hover{color:#ffffff}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0C0E13; color: #ECEEF3; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+<div style="max-width: 1120px; margin: 0 auto; padding: 72px 32px 96px; box-sizing: border-box">
+
+<header style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between; padding-bottom: 32px">
+<div style="flex: 999 1 520px; min-width: 0">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: {{accent}}; margin-bottom: 20px">{{eyebrow}}</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(42px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.03em">From zero to building with AI</h1>
+<p style="margin: 24px 0 0; max-width: 640px; font-size: 18px; color: #B4BCC8">{{subtitle}}</p>
+</div>
+<div style="flex: 1 1 300px; max-width: 380px; background: #151821; border: 1px solid #262B37; border-radius: 20px; padding: 24px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #9AA3B2">YOUR PROGRESS</span>
+<button onClick="{{reset}}" style="background: none; border: none; color: #9AA3B2; font: 500 13px Inter, sans-serif; cursor: pointer; padding: 12px 0 12px 12px; min-height: 44px">Reset</button>
+</div>
+<div style="display: flex; align-items: baseline; gap: 8px; margin-top: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 56px; font-weight: 700; line-height: 1; color: {{accent}}">{{count}}</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; color: #9AA3B2">/ {{total}} courses</span>
+</div>
+<div style="height: 8px; background: #262B37; border-radius: 99px; margin-top: 20px; overflow: hidden">
+<div style="width: {{pct}}%; height: 100%; background: {{accent}}; border-radius: 99px; transition: width .4s ease"></div>
+</div>
+<div style="display: flex; justify-content: space-between; margin-top: 12px; font-size: 14px; color: #B4BCC8">
+<span>{{status}}</span><span>{{pct}}%</span>
+</div>
+<div style="font-size: 12px; color: #8A93A3; margin-top: 8px">Tick courses below. Progress saves in this browser.</div>
+</div>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: 32px">
+<div style="flex: 1 1 200px; border: 1px solid #262B37; border-radius: 16px; padding: 18px 20px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">{{phaseCount}}</div><div style="font-size: 14px; color: #9AA3B2">phases</div></div>
+<div style="flex: 1 1 200px; border: 1px solid #262B37; border-radius: 16px; padding: 18px 20px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">{{total}}</div><div style="font-size: 14px; color: #9AA3B2">{{stepsLabel}}</div></div>
+<div style="flex: 1 1 200px; border: 1px solid #262B37; border-radius: 16px; padding: 18px 20px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">{{totalHours}}</div><div style="font-size: 14px; color: #9AA3B2">of course time, per Claude Academy</div></div>
+<div style="flex: 1 1 200px; border: 1px solid #262B37; border-radius: 16px; padding: 18px 20px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">{{weeks}}</div><div style="font-size: 14px; color: #9AA3B2">at about 4 hours a week, plus building</div></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: 32px">
+<sc-for list="{{callouts}}" as="k" hint-placeholder-count="3">
+<div style="flex: 1 1 320px; background: #151821; border: 1px solid #262B37; border-radius: 16px; padding: 22px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: {{accent}}">{{k.label}}</div>
+<p style="margin: 8px 0 0; font-size: 15px; color: #DDE1E8">{{k.text}}</p>
+</div>
+</sc-for>
+</div>
+
+<nav aria-label="Phases" style="display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: 24px">
+<sc-for list="{{phases}}" as="p" hint-placeholder-count="6">
+<a href="{{p.anchor}}" style="flex: 1 1 150px; box-sizing: border-box; text-decoration: none; background: #151821; border: 1px solid #262B37; border-radius: 16px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 6px; min-height: 44px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: {{accent}}">PHASE {{p.n}}</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px; color: #ECEEF3">{{p.title}}</span>
+<span style="display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 6px">
+<span style="flex: 1; height: 4px; background: #262B37; border-radius: 99px; overflow: hidden"><span style="display: block; width: {{p.barPct}}%; height: 100%; background: {{accent}}"></span></span>
+<span style="font-size: 12px; color: #9AA3B2">{{p.doneCount}}/{{p.total}}</span>
+</span>
+</a>
+</sc-for>
+</nav>
+
+<sc-for list="{{phases}}" as="p" hint-placeholder-count="6">
+<section id="{{p.id}}" style="display: flex; flex-wrap: wrap; gap: 32px 48px; padding: 56px 0; border-top: 1px solid #262B37">
+<div style="flex: 1 1 260px; max-width: 340px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 96px; line-height: 0.9; letter-spacing: -0.04em; color: #2A2F3B" aria-hidden="true">{{p.n}}</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: {{accent}}; margin-top: 20px">PHASE {{p.n}} · {{p.pace}}</div>
+<h2 style="margin: 10px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">{{p.title}}</h2>
+<p style="margin: 12px 0 0; color: #B4BCC8">{{p.goal}}</p>
+<div style="margin-top: 16px; font-size: 14px; color: #9AA3B2">{{p.summary}}</div>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{p.courses}}" as="c" hint-placeholder-count="3">
+<div style="display: flex; gap: 18px; align-items: flex-start; padding: 22px; background: #151821; border: 1px solid #262B37; border-radius: 16px">
+<button onClick="{{c.toggle}}" aria-pressed="{{c.pressed}}" aria-label="{{c.label}}" style="flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid {{c.boxBorder}}; background: {{c.boxBg}}; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<sc-if value="{{c.done}}" hint-placeholder-val="{{false}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0C0E13" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if>
+</button>
+<div style="flex: 1; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A93A3">{{c.kindLabel}} {{c.num}} · {{c.meta}}</span>
+<sc-if value="{{c.isGuide}}" hint-placeholder-val="{{false}}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #7DD3FC; border: 1px solid #2E5A73; border-radius: 99px; padding: 1px 9px">GUIDE</span></sc-if>
+<sc-if value="{{c.hasLang}}" hint-placeholder-val="{{false}}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #B4BCC8; border: 1px solid #3A4152; border-radius: 99px; padding: 1px 9px">{{c.lang}}</span></sc-if>
+<sc-if value="{{c.isNew}}" hint-placeholder-val="{{false}}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: {{accent}}; border: 1px solid {{accent}}; border-radius: 99px; padding: 1px 9px">NEW</span></sc-if>
+<sc-if value="{{c.key}}" hint-placeholder-val="{{false}}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #0C0E13; background: {{accent}}; border-radius: 99px; padding: 2px 10px">MOST IMPORTANT</span></sc-if>
+</div>
+<h3 style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.3; color: {{c.titleColor}}">{{c.title}}</h3>
+<p style="margin: 6px 0 0; color: #B4BCC8; font-size: 15px">{{c.desc}}</p>
+<sc-if value="{{c.hasNote}}" hint-placeholder-val="{{false}}"><p style="margin: 10px 0 0; font-size: 14px; color: #9AA3B2; background: #1C2029; border-radius: 10px; padding: 10px 14px">{{c.note}}</p></sc-if>
+<a href="{{c.url}}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; min-height: 44px; font-weight: 600; font-size: 15px; color: {{accent}}; text-decoration: none">{{c.linkText}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+</div>
+</div>
+</sc-for>
+<div style="display: flex; gap: 18px; align-items: flex-start; padding: 22px; border: 1.5px dashed #3A4152; border-radius: 16px; margin-top: 4px">
+<div style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #1C2029; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+</div>
+<div style="flex: 1; min-width: 0">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: {{accent}}">BUILD IT</div>
+<p style="margin: 6px 0 0; font-size: 15px; color: #DDE1E8">{{p.build}}</p>
+</div>
+</div>
+</div>
+</section>
+</sc-for>
+
+<section style="padding: 56px 0; border-top: 1px solid #262B37">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: {{accent}}">OPTIONAL COURSES</div>
+<h2 style="margin: 10px 0 24px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -0.02em">Extras, when they fit</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<sc-for list="{{extras}}" as="x" hint-placeholder-count="4">
+<a href="{{x.url}}" target="_blank" rel="noopener" style="flex: 1 1 240px; box-sizing: border-box; text-decoration: none; background: #151821; border: 1px solid #262B37; border-radius: 16px; padding: 22px; display: flex; flex-direction: column">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A93A3">{{x.meta}}</span>
+<span style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 19px; color: #ECEEF3">{{x.title}}</span>
+<span style="margin-top: 8px; font-size: 15px; color: #B4BCC8; flex: 1">{{x.desc}}</span>
+<span style="margin-top: 14px; font-weight: 600; font-size: 15px; color: {{accent}}">Open ↗</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 56px 0; border-top: 1px solid #262B37">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: {{accent}}">SHORT READS &amp; TUTORIALS</div>
+<h2 style="margin: 10px 0 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -0.02em">Read these alongside</h2>
+<p style="margin: 0 0 20px; color: #B4BCC8">Official guides that Claude Academy links from its "Build with Claude" collection.</p>
+<div style="display: flex; flex-direction: column; border: 1px solid #262B37; border-radius: 16px; overflow: hidden">
+<sc-for list="{{reads}}" as="r" hint-placeholder-count="6">
+<a href="{{r.url}}" target="_blank" rel="noopener" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 16px 22px; min-height: 44px; box-sizing: border-box; text-decoration: none; border-top: {{r.border}}">
+<span style="flex: 1 1 320px; font-weight: 600; color: #ECEEF3">{{r.title}}</span>
+<span style="flex: 0 1 auto; font-size: 14px; color: #9AA3B2">{{r.meta}}</span>
+<span style="font-size: 15px; font-weight: 600; color: {{accent}}">↗</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 56px 0; border-top: 1px solid #262B37">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #9AA3B2">SAFE TO SKIP</div>
+<h2 style="margin: 10px 0 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -0.02em">Aimed at other roles</h2>
+<p style="margin: 0 0 20px; color: #B4BCC8">These cover the same ideas for other audiences, or tools you don't need for this path.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<span style="border: 1px solid #262B37; border-radius: 99px; padding: 8px 16px; font-size: 14px; color: #B4BCC8">AI Fluency for educators</span>
+<span style="border: 1px solid #262B37; border-radius: 99px; padding: 8px 16px; font-size: 14px; color: #B4BCC8">AI Fluency for students</span>
+<span style="border: 1px solid #262B37; border-radius: 99px; padding: 8px 16px; font-size: 14px; color: #B4BCC8">AI Fluency for pK–12 educators</span>
+<span style="border: 1px solid #262B37; border-radius: 99px; padding: 8px 16px; font-size: 14px; color: #B4BCC8">pK–12 Train the Trainer</span>
+<span style="border: 1px solid #262B37; border-radius: 99px; padding: 8px 16px; font-size: 14px; color: #B4BCC8">AI Fluency for facilitators</span>
+<span style="border: 1px solid #262B37; border-radius: 99px; padding: 8px 16px; font-size: 14px; color: #B4BCC8">AI Fluency for nonprofits</span>
+<span style="border: 1px solid #262B37; border-radius: 99px; padding: 8px 16px; font-size: 14px; color: #B4BCC8">AI Fluency for small businesses</span>
+<span style="border: 1px solid #262B37; border-radius: 99px; padding: 8px 16px; font-size: 14px; color: #B4BCC8">AI Fluency for Scientists (beta)</span>
+<span style="border: 1px solid #262B37; border-radius: 99px; padding: 8px 16px; font-size: 14px; color: #B4BCC8">Deploying Claude Enterprise with confidence</span>
+<span style="border: 1px solid #262B37; border-radius: 99px; padding: 8px 16px; font-size: 14px; color: #B4BCC8">Introduction to Claude Tag (unless your team uses it in Slack)</span>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #262B37; padding-top: 48px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
+<div style="flex: 999 1 480px; min-width: 0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 26px; line-height: 1.3; letter-spacing: -0.01em; max-width: 640px">Don't just watch. Build the small project at the end of each phase before you move on.</div>
+</div>
+<a href="https://academy.claude.com/courses" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 12px; background: {{accent}}; color: #0C0E13; font-weight: 600; text-decoration: none">Open Claude Academy<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+</footer>
+<p style="margin: 24px 0 0; font-size: 13px; color: #8A93A3">Researched December 2026 from academy.claude.com and the official docs linked on each card. Course times and lesson counts come from Claude Academy; the weekly pace is a suggestion.</p>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F5B048","options":["#F5B048","#7DD3FC","#A78BFA","#6EE7B7"]},"$preview":{"width":1280,"height":7460}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    var next = {};
+    try {
+      var raw = window.localStorage.getItem('ai-roadmap-progress');
+      if (raw) next.done = JSON.parse(raw) || {};
+    } catch (e) {}
+    this.setState(next);
+  }
+  save(done) {
+    this.setState({ done: done });
+    try { window.localStorage.setItem('ai-roadmap-progress', JSON.stringify(done)); } catch (e) {}
+  }
+  fmt(min) {
+    var h = Math.floor(min / 60), m = min % 60;
+    if (h === 0) return m + ' min';
+    return m === 0 ? h + ' hr' : h + ' hr ' + m + ' min';
+  }
+  course(id) {
+    var cat = 'https://academy.claude.com/courses/';
+    var all = {
+      cc101: { title: 'Claude Code 101', min: 90, meta: '12 LESSONS + QUIZ', desc: 'How the agentic loop, context window, tools and permissions fit together. Installing in the terminal, VS Code or JetBrains, Plan Mode, the Explore → Plan → Code → Commit workflow, and CLAUDE.md, hooks and MCP.', note: 'Assumes no prior experience with AI tools. Needs a paid Claude plan or an API key.', url: cat + 'claude-code-101' },
+      ccia: { title: 'Claude Code in action', min: 60, meta: '9 LESSONS + QUIZ', desc: 'Longer, less supervised sessions: steering with plan mode and rewind, a lean CLAUDE.md, permission modes, hooks, headless runs, the GitHub Action for code review, checking unsupervised work and team plugins.', url: cat + 'claude-code-in-action' },
+      skills: { title: 'Introduction to agent skills', min: 60, meta: '6 LESSONS', desc: 'Write a SKILL.md, make Claude pick it up with a good description, organize bigger skills, and share them. Also when to use a skill instead of CLAUDE.md, a subagent, a hook or MCP.', url: cat + 'introduction-to-agent-skills' },
+      sub: { title: 'Introduction to subagents', min: 45, meta: '4 LESSONS', desc: 'Subagents run in their own context window and return a summary. Build custom ones, like a code reviewer, with limited tools and structured output, and avoid the common mistakes.', url: cat + 'introduction-to-subagents' },
+      cap: { title: 'AI capabilities and limitations', min: 210, meta: '13 LESSONS + QUIZ', desc: 'A mental model built on four properties: next-token prediction, what the model knows and why it can be confidently wrong, the context window as working memory, and how much instructions really steer it.', url: cat + 'ai-capabilities-and-limitations' },
+      flu: { title: 'AI Fluency: Framework and foundations', min: 240, meta: '14 LESSONS + QUIZ', desc: 'The 4D framework for working with AI: Delegation, Description, Discernment and Diligence. The base for every other AI Fluency course.', url: cat + 'ai-fluency-framework-foundations' },
+      builders: { title: 'AI Fluency for builders', min: 180, meta: '9 LESSONS + QUIZ', desc: 'For engineers and product people: breaking a problem down, writing acceptance tests before coding, and reviewing AI-written code and UX for correctness, quality, fit, experience and responsibility.', note: 'Recommends AI Fluency: Framework and foundations first, but covers the basics lightly.', url: cat + 'ai-fluency-for-builders' },
+      p101: { title: 'Claude Platform 101', min: 90, meta: '13 LESSONS + QUIZ', lang: 'PYTHON + TS', desc: 'Your first API call, choosing a model by cost and speed, building the agent loop by hand and then with the SDK, thinking, built-in tools, Skills, MCP, context management and managed agents.', note: 'Needs no AI experience, just coding. You need a Console account, an API key and some credit.', url: cat + 'claude-platform-101' },
+      api: { title: 'Building with the Claude API', min: 540, meta: '67 LESSONS + 8 QUIZZES', lang: 'PYTHON', key: true, desc: 'The deep dive: prompting and prompt evals, tool use, RAG and agentic search, thinking, images, PDFs, citations, prompt caching, MCP, and agent workflows like chaining, routing and parallel runs.', note: 'Lists Python and JSON as prerequisites. Split it over two weeks.', url: cat + 'building-with-the-claude-api' },
+      tools: { title: 'Tool use with the Messages API', min: 90, meta: '9 LESSONS + QUIZ', lang: 'PYTHON', isNew: true, desc: 'Tool descriptions that make Claude pick the right tool, strict schemas, parallel and streamed tool calls, code execution, web search, computer use, and cutting cost with prompt caching.', note: 'Assumes you have written a tool loop by hand once, which you did in Phase 3.', url: cat + 'tool-use-with-the-messages-api' },
+      mcp1: { title: 'Introduction to Model Context Protocol', min: 60, meta: '10 LESSONS + QUIZ', lang: 'PYTHON', desc: 'MCP architecture, then building servers with tools, resources and prompts, and clients that use them. Ends with a document-management project.', note: 'Needs basic Python and async/await. Already built an MCP server? Skim the basics.', url: cat + 'introduction-to-model-context-protocol' },
+      mcp2: { title: 'Model Context Protocol: Advanced topics', min: 90, meta: '11 LESSONS + QUIZ', desc: 'Sampling, progress and log notifications, roots, and the STDIO vs StreamableHTTP transports, with their state and scaling trade-offs.', url: cat + 'model-context-protocol-advanced-topics' },
+      evals: { title: 'Introduction to evals', min: 60, meta: '4 LESSONS + QUIZ', lang: 'PYTHON', isNew: true, desc: 'Set an accuracy floor, pick the cheapest model that meets it, build a test set from your own data, grade with code and an LLM judge, gate merges in CI and catch drift in production.', url: cat + 'introduction-to-evals' },
+      sdlc: { title: 'The AI-native SDLC playbook', min: 90, meta: '14 LESSONS', isNew: true, desc: 'AI across the whole lifecycle: plan, design, build, test, deploy and maintain. Covers intent files, parallel sessions, evals in CI, AI pull-request review and hooks as approval gates.', note: 'Written for engineering leads. Needs daily Claude Code use and a repo with CI you can change.', url: cat + 'ai-native-sdlc-playbook' }
+    };
+    return Object.assign({ id: id, kind: 'course' }, all[id]);
+  }
+  generalPath() {
+    var c = this.course.bind(this);
+    return [
+      { n: '01', title: 'Code with Claude Code', pace: 'WEEKS 1–2', goal: 'Get productive right away. Learn how a coding agent works, then set it up so it follows your rules.', build: 'On a real repo (your portfolio site works), write a CLAUDE.md, ship one feature using Plan Mode, then add a Skill for your code conventions and a reviewer subagent.', courses: [c('cc101'), c('ccia'), c('skills'), c('sub')] },
+      { n: '02', title: 'Understand how AI behaves', pace: 'WEEK 3', goal: 'Learn why models get things wrong, so you can debug prompts instead of guessing.', build: 'Take one bad answer Claude gave you in Phase 1. Work out which of the four properties caused it (prediction, knowledge, working memory, steerability) and fix the prompt.', courses: [c('cap'), c('flu')] },
+      { n: '03', title: 'Build on the Claude API', pace: 'WEEKS 4–5', goal: 'Go from using AI to building with it: call models from your own code.', build: 'Build a chat feature in a React app with a small Node route on the TypeScript SDK. Stream the reply, then give the model one tool it can call.', courses: [c('p101'), c('api')] },
+      { n: '04', title: 'Tools, agents and MCP', pace: 'WEEK 6', goal: 'Give AI access to your tools, data and APIs, and make tool calls reliable.', build: 'Wrap an API you use every day in an MCP server with the TypeScript SDK and connect it to Claude Code. Then add strict tool use to your Phase 3 app.', courses: [c('tools'), c('mcp1'), c('mcp2')] },
+      { n: '05', title: 'Ship it properly', pace: 'WEEK 7', goal: 'Measure quality before you ship, and bring AI into the whole team workflow.', build: 'Write about 20 test cases for your Phase 3 feature, grade them with code plus an LLM judge, and block merges in CI when the score drops.', courses: [c('evals'), c('sdlc')] }
+    ];
+  }
+  renderVals() {
+    var self = this;
+    var accent = this.props.accent ?? '#F5B048';
+    var st = this.state || {};
+    var done = st.done || {};
+    var fe = false;
+    var total = 0, count = 0, num = 0, allMin = 0;
+    var phases = this.generalPath().map(function (p) {
+      var pd = 0, pMin = 0, guides = 0;
+      var courses = p.courses.map(function (c) {
+        num += 1; total += 1;
+        var isGuide = c.kind === 'guide';
+        if (isGuide) guides += 1; else { allMin += c.min; pMin += c.min; }
+        var isDone = !!done[c.id];
+        if (isDone) { pd += 1; count += 1; }
+        return Object.assign({}, c, {
+          num: (num < 10 ? '0' : '') + num,
+          kindLabel: 'STEP',
+          meta: isGuide ? c.meta : self.fmt(c.min).toUpperCase() + ' · ' + c.meta,
+          isGuide: isGuide,
+          linkText: isGuide ? 'Open guide' : 'Open course',
+          done: isDone,
+          key: !!c.key,
+          isNew: !!c.isNew,
+          hasLang: !!c.lang,
+          lang: c.lang || '',
+          pressed: isDone ? 'true' : 'false',
+          label: (isDone ? 'Mark as not done: ' : 'Mark as done: ') + c.title,
+          boxBg: isDone ? accent : 'transparent',
+          boxBorder: isDone ? accent : '#4A5263',
+          titleColor: isDone ? '#9AA3B2' : '#ECEEF3',
+          hasNote: !!c.note,
+          note: c.note || '',
+          toggle: function () { var next = Object.assign({}, done); next[c.id] = !isDone; self.save(next); }
+        });
+      });
+      var parts = [];
+      if (pMin) parts.push(self.fmt(pMin) + ' of courses');
+      if (guides) parts.push(guides + (guides === 1 ? ' guide' : ' guides'));
+      parts.push(pd + ' of ' + courses.length + ' done');
+      return Object.assign({}, p, {
+        courses: courses,
+        doneCount: pd,
+        total: courses.length,
+        summary: parts.join(' · '),
+        id: 'phase-' + p.n,
+        anchor: '#phase-' + p.n,
+        barPct: Math.round(pd / courses.length * 100)
+      });
+    });
+    var cat = 'https://academy.claude.com/courses/';
+    var callouts = fe ? [
+      { label: 'WHY THIS ORDER', text: 'Claude Academy’s “Build with Claude” collection starts with Claude Code. From there this path follows a frontend day: design to code, judging the output, then building AI interfaces.' },
+      { label: 'TYPESCRIPT FIRST', text: 'The Academy’s API, MCP and evals courses teach in Python. The guides here fill the gap with the TypeScript SDK, the AI SDK and MCP Apps, so you build every project in TS.' },
+      { label: 'BEFORE YOU START', text: 'Chrome testing needs a Pro, Max, Team or Enterprise plan. API work from Phase 4 needs a Claude Console account, an API key and some credit. Figma MCP needs a Figma account.' }
+    ] : [
+      { label: 'WHY THIS ORDER', text: 'Claude Academy’s “Build with Claude” collection marks Claude Code 101, Claude Code in action and Claude Platform 101 as “Start here”. So you start by coding with AI, then learn why it behaves the way it does, then build with it.' },
+      { label: 'HEADS-UP FOR JS / TS DEVS', text: 'The API, tool use, MCP and evals courses teach in Python. Claude Platform 101 has some TypeScript lessons. Port each example to the TypeScript SDK as you go. It’s great practice.' },
+      { label: 'BEFORE PHASE 3', text: 'Set up a Claude Console account at platform.claude.com, create an API key, and add some credit. The API courses need it. Claude Code works with a paid Claude plan or an API key.' }
+    ];
+    var extras = fe ? [
+      { title: 'AI Fluency: Framework and foundations', meta: '4 HR · 14 LESSONS + QUIZ', desc: 'The full 4D framework that AI Fluency for builders builds on. Take it if Phase 3 felt thin.', url: cat + 'ai-fluency-framework-foundations' },
+      { title: 'Tool use with the Messages API', meta: '1.5 HR · NEW', desc: 'Strict schemas, parallel and streamed tool calls, and cutting cost. Good after Phase 4.', url: cat + 'tool-use-with-the-messages-api' },
+      { title: 'Model Context Protocol: Advanced topics', meta: '1.5 HR · 11 LESSONS + QUIZ', desc: 'Notifications, sampling and transports for production MCP servers. Good after Phase 5.', url: cat + 'model-context-protocol-advanced-topics' },
+      { title: 'The AI-native SDLC playbook', meta: '1.5 HR · NEW', desc: 'For leads: AI in planning, PR review, CI and deploys across the whole team.', url: cat + 'ai-native-sdlc-playbook' }
+    ] : [
+      { title: 'AI Fluency for builders', meta: '~3 HR · 9 LESSONS + QUIZ', desc: 'For engineers and product people: breaking down problems, writing acceptance tests before coding, and judging AI-written code before you ship it. Take after Phase 2.', url: cat + 'ai-fluency-for-builders' },
+      { title: 'Building effective human-agent teams', meta: '45 MIN · BETA', desc: 'A short course on working alongside agents as a team. Good after Phase 4.', url: cat + 'building-effective-human-agent-teams' },
+      { title: 'Claude on Google Cloud · Claude with Amazon Bedrock', meta: '8.5 HR · 8 HR', desc: 'Only if a job or client runs Claude through Vertex AI or Bedrock.', url: 'https://academy.claude.com/courses' },
+      { title: 'AI Fluency for creative work', meta: '8 LESSONS + QUIZ', desc: 'Deliberate, well-reasoned choices about AI in creative practice. Useful for game art and animation.', url: cat + 'ai-fluency-for-creative-work' }
+    ];
+    var readsSrc = [
+      { title: 'Choosing the right effort level in Claude Code', meta: 'Claude Academy tutorial · 15 min', url: 'https://academy.claude.com/tutorials/choosing-the-right-effort-level-in-claude-code' },
+      { title: 'What is Claude Managed Agents?', meta: 'Claude Academy tutorial · 4 min', url: 'https://academy.claude.com/tutorials/what-is-claude-managed-agents' },
+      { title: 'Building effective agents', meta: 'Anthropic engineering', url: 'https://www.anthropic.com/engineering/building-effective-agents' },
+      { title: 'Effective context engineering for AI agents', meta: 'Anthropic engineering', url: 'https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents' },
+      { title: 'Prompt engineering best practices', meta: 'Claude docs', url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices' },
+      { title: 'Interactive prompt engineering tutorial', meta: 'GitHub', url: 'https://github.com/anthropics/prompt-eng-interactive-tutorial' },
+      { title: 'Claude Agent SDK overview', meta: 'Claude Code docs', url: 'https://code.claude.com/docs/en/agent-sdk/overview' }
+    ];
+    var reads = readsSrc.map(function (r, i) { return Object.assign({}, r, { border: i === 0 ? 'none' : '1px solid #262B37' }); });
+    var pct = Math.round(count / total * 100);
+    var status = count === 0 ? 'Not started yet' : (count === total ? 'Path complete. Nice work.' : 'Keep going');
+    return {
+      accent: accent, phases: phases, extras: extras, reads: reads, callouts: callouts,
+      count: count, total: total, pct: pct, status: status,
+      phaseCount: phases.length,
+      stepsLabel: fe ? 'steps: courses + official guides' : 'core courses',
+      totalHours: '~' + Math.round(allMin / 60) + ' hrs',
+      weeks: fe ? '~9 weeks' : '~7 weeks',
+      eyebrow: fe ? 'CLAUDE ACADEMY · FRONTEND PATH · DEC 2026' : 'CLAUDE ACADEMY · DEVELOPER PATH · DEC 2026',
+      subtitle: fe ? 'A researched path for a frontend developer new to AI development: Claude Academy courses plus the official guides for design to code, AI interfaces and browser testing. All free.' : 'A researched, course-by-course path for a developer new to AI development. Built from Claude Academy’s current catalog and its own “Build with Claude” collection. All courses are free.',
+      reset: function () { self.save({}); }
+    };
+  }
+}
+</script>
+</body>
+</html>
